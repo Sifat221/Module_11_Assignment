@@ -45,13 +45,38 @@ class RecipeService {
   }
   ''';
 
+  static const Map<String, String> recipeImages = {
+    'Pasta Carbonara':
+    'assets/images/pasta_carbonara.jpg',
+    'Caprese Salad':
+    'assets/images/caprese_salad.jpg',
+    'Banana Smoothie':
+    'assets/images/banana_smoothie.jpg',
+    'Chicken Stir-Fry':
+    'assets/images/chicken_stir_fry.jpg',
+    'Grilled Salmon':
+    'assets/images/grilled_salmon.jpg',
+    'Vegetable Curry':
+    'assets/images/vegetable_curry.jpg',
+    'Berry Parfait':
+    'assets/images/berry_parfait.jpg',
+  };
+
   static List<RecipeModel> getRecipes() {
     final Map<String, dynamic> jsonData = jsonDecode(recipeJson);
 
     final List<dynamic> recipeList = jsonData['recipes'];
 
     return recipeList.map((recipe) {
-      return RecipeModel.fromJson(recipe);
+      final Map<String, dynamic> recipeData =
+      Map<String, dynamic>.from(recipe);
+
+      final String title = recipeData['title'];
+
+      return RecipeModel.fromJson(
+        recipeData,
+        imageUrl: recipeImages[recipeData['title']] ?? '',
+      );
     }).toList();
   }
 }
